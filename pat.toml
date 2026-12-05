@@ -4,7 +4,7 @@ entry = "src/patsql.pat"
 description = "A small universal SQL library for pat: values, dialects, a query builder, drivers (SQLite first), SQLModel-like tables and sessions"
 
 [pat]
-commit = "92eaace"
+commit = "7ecb7ee"
 
 [dependencies]
 patdyn = { path = "../patdyn/src" }
