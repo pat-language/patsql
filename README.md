@@ -68,8 +68,8 @@ its connection.
 
 ```toml
 [dependencies]
-patsql = { path = "../patsql/src" }
-patdyn = { path = "../patdyn/src" }
+patsql = { github = "pat-language/patsql", tag = "v0.1.0" }
+patdyn = { github = "pat-language/patdyn", tag = "v0.1.0" }
 
 [build]
 link = ["sqlite3"]

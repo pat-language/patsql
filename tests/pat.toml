@@ -4,7 +4,7 @@ entry = "test_dialects.pat"
 
 [dependencies]
 patsql = { path = "../src" }
-patdyn = { path = "../../patdyn/src" }
+patdyn = { github = "pat-language/patdyn", tag = "v0.1.0" }
 
 [build]
 link = ["sqlite3"]
