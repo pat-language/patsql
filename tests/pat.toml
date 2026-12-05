@@ -1,0 +1,10 @@
+[package]
+name = "patsql_tests"
+entry = "test_dialects.pat"
+
+[dependencies]
+patsql = { path = "../src" }
+patdyn = { path = "../../patdyn/src" }
+
+[build]
+link = ["sqlite3"]

@@ -1,0 +1,278 @@
+{
+ "sqlite": {
+  "create_hero": [
+   "CREATE TABLE hero ( id INTEGER NOT NULL, name VARCHAR NOT NULL, age INTEGER, secret_name VARCHAR NOT NULL, PRIMARY KEY (id) )",
+   []
+  ],
+  "create_hero_indexes": [
+   "CREATE INDEX ix_hero_age ON hero (age)",
+   "CREATE INDEX ix_hero_name ON hero (name)"
+  ],
+  "create_team": [
+   "CREATE TABLE team ( id INTEGER NOT NULL, name VARCHAR(50) NOT NULL, headquarters VARCHAR NOT NULL, score FLOAT NOT NULL, active BOOLEAN NOT NULL, PRIMARY KEY (id), UNIQUE (name) )",
+   []
+  ],
+  "drop_hero": [
+   "DROP TABLE hero",
+   []
+  ],
+  "insert_hero": [
+   "INSERT INTO hero (name, age, secret_name) VALUES (?, ?, ?)",
+   [
+    "Deadpond",
+    null,
+    "Dive Wilson"
+   ]
+  ],
+  "get_hero": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.id = ?",
+   [
+    1
+   ]
+  ],
+  "page_heroes": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero LIMIT ? OFFSET ?",
+   [
+    100,
+    0
+   ]
+  ],
+  "update_hero": [
+   "UPDATE hero SET name=?, age=? WHERE hero.id = ?",
+   [
+    "Deadpuddle",
+    30,
+    1
+   ]
+  ],
+  "delete_hero": [
+   "DELETE FROM hero WHERE hero.id = ?",
+   [
+    1
+   ]
+  ],
+  "where_ops": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.age >= ? AND hero.age < ? AND hero.name != ? ORDER BY hero.age DESC, hero.name",
+   [
+    18,
+    65,
+    "x"
+   ]
+  ],
+  "where_or_not": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.age IS NULL OR hero.name != ?",
+   [
+    "y"
+   ]
+  ],
+  "where_in_like": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.id IN (?, ?, ?) AND hero.name LIKE ?",
+   [
+    1,
+    2,
+    3,
+    "Dead%"
+   ]
+  ],
+  "count_heroes": [
+   "SELECT count(*) AS count_1 FROM hero",
+   []
+  ],
+  "upsert_team": [
+   "INSERT INTO team (id, name, headquarters, score, active) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = ?, headquarters = ?",
+   [
+    1,
+    "Preventers",
+    "Sharp Tower",
+    1.5,
+    true,
+    "Preventers",
+    "Sharp Tower"
+   ]
+  ]
+ },
+ "postgresql": {
+  "create_hero": [
+   "CREATE TABLE hero ( id SERIAL NOT NULL, name VARCHAR NOT NULL, age INTEGER, secret_name VARCHAR NOT NULL, PRIMARY KEY (id) )",
+   []
+  ],
+  "create_hero_indexes": [
+   "CREATE INDEX ix_hero_age ON hero (age)",
+   "CREATE INDEX ix_hero_name ON hero (name)"
+  ],
+  "create_team": [
+   "CREATE TABLE team ( id SERIAL NOT NULL, name VARCHAR(50) NOT NULL, headquarters VARCHAR NOT NULL, score FLOAT NOT NULL, active BOOLEAN NOT NULL, PRIMARY KEY (id), UNIQUE (name) )",
+   []
+  ],
+  "drop_hero": [
+   "DROP TABLE hero",
+   []
+  ],
+  "insert_hero": [
+   "INSERT INTO hero (name, age, secret_name) VALUES ($1, $2, $3) RETURNING hero.id",
+   [
+    "Deadpond",
+    null,
+    "Dive Wilson"
+   ]
+  ],
+  "get_hero": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.id = $1",
+   [
+    1
+   ]
+  ],
+  "page_heroes": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero LIMIT $1 OFFSET $2",
+   [
+    100,
+    0
+   ]
+  ],
+  "update_hero": [
+   "UPDATE hero SET name=$1, age=$2 WHERE hero.id = $3",
+   [
+    "Deadpuddle",
+    30,
+    1
+   ]
+  ],
+  "delete_hero": [
+   "DELETE FROM hero WHERE hero.id = $1",
+   [
+    1
+   ]
+  ],
+  "where_ops": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.age >= $1 AND hero.age < $2 AND hero.name != $3 ORDER BY hero.age DESC, hero.name",
+   [
+    18,
+    65,
+    "x"
+   ]
+  ],
+  "where_or_not": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.age IS NULL OR hero.name != $1",
+   [
+    "y"
+   ]
+  ],
+  "where_in_like": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.id IN ($2, $3, $4) AND hero.name LIKE $1",
+   [
+    "Dead%",
+    1,
+    2,
+    3
+   ]
+  ],
+  "count_heroes": [
+   "SELECT count(*) AS count_1 FROM hero",
+   []
+  ],
+  "upsert_team": [
+   "INSERT INTO team (id, name, headquarters, score, active) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO UPDATE SET name = $6, headquarters = $7",
+   [
+    1,
+    "Preventers",
+    "Sharp Tower",
+    1.5,
+    true,
+    "Preventers",
+    "Sharp Tower"
+   ]
+  ]
+ },
+ "mysql": {
+  "create_hero": [
+   "CREATE TABLE hero ( id INTEGER NOT NULL AUTO_INCREMENT, name VARCHAR(255) NOT NULL, age INTEGER, secret_name VARCHAR(255) NOT NULL, PRIMARY KEY (id) )",
+   []
+  ],
+  "create_hero_indexes": [
+   "CREATE INDEX ix_hero_age ON hero (age)",
+   "CREATE INDEX ix_hero_name ON hero (name)"
+  ],
+  "create_team": [
+   "CREATE TABLE team ( id INTEGER NOT NULL AUTO_INCREMENT, name VARCHAR(50) NOT NULL, headquarters VARCHAR(255) NOT NULL, score FLOAT NOT NULL, active BOOL NOT NULL, PRIMARY KEY (id), UNIQUE (name) )",
+   []
+  ],
+  "drop_hero": [
+   "DROP TABLE hero",
+   []
+  ],
+  "insert_hero": [
+   "INSERT INTO hero (name, age, secret_name) VALUES (%s, %s, %s)",
+   [
+    "Deadpond",
+    null,
+    "Dive Wilson"
+   ]
+  ],
+  "get_hero": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.id = %s",
+   [
+    1
+   ]
+  ],
+  "page_heroes": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero LIMIT %s, %s",
+   [
+    0,
+    100
+   ]
+  ],
+  "update_hero": [
+   "UPDATE hero SET name=%s, age=%s WHERE hero.id = %s",
+   [
+    "Deadpuddle",
+    30,
+    1
+   ]
+  ],
+  "delete_hero": [
+   "DELETE FROM hero WHERE hero.id = %s",
+   [
+    1
+   ]
+  ],
+  "where_ops": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.age >= %s AND hero.age < %s AND hero.name != %s ORDER BY hero.age DESC, hero.name",
+   [
+    18,
+    65,
+    "x"
+   ]
+  ],
+  "where_or_not": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.age IS NULL OR hero.name != %s",
+   [
+    "y"
+   ]
+  ],
+  "where_in_like": [
+   "SELECT hero.id, hero.name, hero.age, hero.secret_name FROM hero WHERE hero.id IN (%s, %s, %s) AND hero.name LIKE %s",
+   [
+    1,
+    2,
+    3,
+    "Dead%"
+   ]
+  ],
+  "count_heroes": [
+   "SELECT count(*) AS count_1 FROM hero",
+   []
+  ],
+  "upsert_team": [
+   "INSERT INTO team (id, name, headquarters, score, active) VALUES (%s, %s, %s, %s, %s) ON DUPLICATE KEY UPDATE name = %s, headquarters = %s",
+   [
+    1,
+    "Preventers",
+    "Sharp Tower",
+    1.5,
+    true,
+    "Preventers",
+    "Sharp Tower"
+   ]
+  ]
+ }
+}
